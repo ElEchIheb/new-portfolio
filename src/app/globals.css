@@ -731,8 +731,10 @@ section[id] {
   }
   .hero-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 1rem;
+    gap: 0 1rem;
+    max-width: calc(100% - 68svh);
   }
   .hero-head p {
     margin: 0;
