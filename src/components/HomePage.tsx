@@ -1,13 +1,14 @@
 import type { Dictionary } from "@/content";
 import { PROFILE } from "@/content/site";
 import { certificateImage, portrait } from "@/lib/images";
-import { personJsonLd } from "@/lib/seo";
+import { homeJsonLd } from "@/lib/seo";
 import { Contact } from "./Contact";
 import { Experience } from "./Experience";
 import { ExternalLink } from "./ExternalLink";
 import { Footer } from "./Footer";
 import { Gallery } from "./Gallery";
 import { Intro } from "./Intro";
+import { JsonLd } from "./JsonLd";
 import { Nav } from "./Nav";
 import { Opening } from "./Opening";
 import { Picture } from "./Picture";
@@ -25,10 +26,7 @@ export function HomePage({ dict }: { dict: Dictionary }) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(dict)).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={homeJsonLd(dict)} />
       <Intro skipLabel={dict.intro.skip} />
       <Nav dict={{ locale, nav: dict.nav }} otherHref={locale === "en" ? "/fr" : "/"} isHome />
 

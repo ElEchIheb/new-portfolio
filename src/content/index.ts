@@ -11,4 +11,4 @@ export const workPath = (locale: Locale, slug: string) =>
   locale === "en" ? `/work/${slug}` : `/fr/work/${slug}`;
 
 export * from "./types";
-export { PROFILE, SITE_URL } from "./site";
+export { PROFILE, SITE_URL, UPDATED } from "./site";

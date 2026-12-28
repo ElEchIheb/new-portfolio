@@ -5,7 +5,7 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   locale: "en",
   meta: {
-    title: "Iheb El Ech | Full-stack, AI and DevSecOps engineer",
+    title: "Iheb El Ech | Full-stack, AI and DevSecOps engineer, Tunisia",
     description:
       "Iheb El Ech is a full-stack, AI and DevSecOps engineer in Tunisia and co-founder of Tunivance. Web, mobile and AI products, from the interface to the pipeline.",
   },
@@ -479,7 +479,7 @@ export const en: Dictionary = {
     award: "2nd place",
     awardPlace: "ElHack.tn Hackathon",
     open: "View certificate",
-    alt: "Certificate",
+    alt: "Certificate of Iheb El Ech",
     items: [
       { image: "14", title: "CDOSS Deep Learning", issuer: "CDOSS", date: "October 2025" },
       { image: "2", title: "Azure AI: Artificial Intelligence and Machine Learning", issuer: "LinkedIn Learning, Sylvain Labasse", date: "July 2025" },

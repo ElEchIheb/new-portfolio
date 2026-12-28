@@ -33,18 +33,24 @@ export function workImage(name: string): ImageSource {
 
 /** Portraits cropped so the eyes sit at the same point in all four. */
 export const alignedPortrait = (name: string): ImageSource => ({
-  base: `/portrait/${name}-aligned`,
+  base: `/portrait/iheb-el-ech-${name}-aligned`,
   widths: [720, 1120],
   width: 1120,
   height: 1400,
 });
 
 export const portrait = (name: string): ImageSource => ({
-  base: `/portrait/${name}`,
+  base: `/portrait/iheb-el-ech-${name}`,
   widths: [640, 1120],
   width: 1120,
   height: 1400,
 });
+
+/** The suit portrait in the three shapes search engines ask for: square, 4:3 and 16:9. */
+export const PROFILE_PHOTOS = ["1x1", "4x3", "16x9"].map((shape) => `/portrait/iheb-el-ech-${shape}.jpg`);
+
+/** Address of the largest version of an image. */
+export const fullSize = ({ base, width }: ImageSource) => `${base}-${width}.webp`;
 
 export const certificateImage = (name: string): ImageSource => ({
   base: `/certificates/${name}`,

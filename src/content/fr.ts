@@ -5,7 +5,7 @@ import type { Dictionary } from "./types";
 export const fr: Dictionary = {
   locale: "fr",
   meta: {
-    title: "Iheb El Ech | Ingénieur full-stack, IA et DevSecOps",
+    title: "Iheb El Ech | Ingénieur full-stack, IA et DevSecOps, Tunisie",
     description:
       "Iheb El Ech est ingénieur full-stack, IA et DevSecOps en Tunisie et co-fondateur de Tunivance. Produits web, mobiles et IA, de l'interface au pipeline.",
   },
@@ -479,7 +479,7 @@ export const fr: Dictionary = {
     award: "2e place",
     awardPlace: "Hackathon ElHack.tn",
     open: "Voir le certificat",
-    alt: "Certificat",
+    alt: "Certificat d'Iheb El Ech",
     items: [
       { image: "14", title: "CDOSS Deep Learning", issuer: "CDOSS", date: "octobre 2025" },
       { image: "2", title: "Azure AI : intelligence artificielle et machine learning", issuer: "LinkedIn Learning, Sylvain Labasse", date: "juillet 2025" },

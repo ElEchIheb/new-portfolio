@@ -1,11 +1,14 @@
 export const SITE_URL = "https://iheb.tunivance.com";
 
+/** Day the content last changed, told to search engines. Update it with the content. */
+export const UPDATED = "2026-12-28";
+
 /** Facts that do not change with the language. */
 export const PROFILE = {
   name: "Iheb El Ech",
   givenName: "Iheb",
   familyName: "El Ech",
-  alternateNames: ["Iheb Elech", "Iheb El-Ech", "ElEchIheb"],
+  alternateNames: ["El Ech Iheb", "Iheb Elech", "Iheb El-Ech", "ElEchIheb"],
   email: "ihebelleuch6@gmail.com",
   phone: "+216 95 198 885",
   phoneHref: "tel:+21695198885",

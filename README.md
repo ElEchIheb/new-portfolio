@@ -23,13 +23,15 @@ Every word lives in `src/content`. Components contain no copy.
 
 | File | Contents |
 |---|---|
-| `site.ts` | Email, phone, profiles, CV paths |
+| `site.ts` | Email, phone, profiles, CV paths, date of the last change |
 | `skills.ts` | Skill names, shared by both languages |
 | `en.ts`, `fr.ts` | Copy, projects, experience, certificates |
 
 `types.ts` describes the shape, so a missing translation fails the type-check.
 
 To add a featured project, append it to `projects` in both languages with the same `slug`, put its images in `public/work` as `name-720.webp` and `name-<width>.webp` (16:10), and register the width in `src/lib/images.ts`. The page, sitemap and `llms.txt` follow.
+
+After changing content, set `UPDATED` in `site.ts` to the day of the change: the sitemap and the structured data tell search engines from it.
 
 ## The CVs
 

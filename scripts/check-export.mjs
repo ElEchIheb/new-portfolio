@@ -31,6 +31,21 @@ for (const page of pages) {
       if (!isFile(join(root, src))) report(`missing image ${src}`);
     }
   }
+  // Structured data must parse, and every image it names must exist.
+  const data = all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
+  if (!data.length && !/^(404|_not-found)/.test(page)) report("missing structured data");
+  for (const json of data) {
+    try {
+      JSON.parse(json, (_, value) => {
+        if (typeof value === "string" && /^https:\/\/iheb\.tunivance\.com\/.+\.(jpg|png|webp)$/.test(value)) {
+          if (!isFile(join(root, new URL(value).pathname))) report(`missing structured data image ${value}`);
+        }
+        return value;
+      });
+    } catch (error) {
+      report(`invalid structured data: ${error.message}`);
+    }
+  }
   if (all(html, /(<img\b(?![^>]*\salt=)[^>]*>)/g).length) report("image without alt");
   if (all(html, /(<h1\b)/g).length !== 1) report("expected exactly one h1");
   if (!/<html[^>]*\slang="(en|fr)"/.test(html)) report("missing language");
@@ -43,8 +58,14 @@ for (const page of pages) {
 const english = pages.filter((page) => /^(index|work[\\/])/.test(page)).length;
 const french = pages.filter((page) => /^fr(\.html|[\\/]work)/.test(page)).length;
 if (english !== french) problems.push(`${english} English pages but ${french} French pages`);
-for (const file of ["robots.txt", "sitemap.xml", "llms.txt", "404.html", "og.jpg"]) {
+for (const file of ["robots.txt", "sitemap.xml", "llms.txt", "404.html", "og.jpg", "favicon.ico"]) {
   if (!isFile(join(root, file))) problems.push(`missing ${file}`);
+}
+
+const sitemapImages = all(readFileSync(join(root, "sitemap.xml"), "utf8"), /<image:loc>([^<]+)<\/image:loc>/g);
+if (!sitemapImages.length) problems.push("sitemap has no images");
+for (const image of new Set(sitemapImages)) {
+  if (!isFile(join(root, new URL(image).pathname))) problems.push(`sitemap: missing image ${image}`);
 }
 
 console.log(`${pages.length} pages checked, ${problems.length} problems`);

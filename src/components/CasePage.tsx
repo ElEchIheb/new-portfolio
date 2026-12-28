@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { homePath, workPath, type Dictionary, type Project } from "@/content";
 import { workImage } from "@/lib/images";
+import { projectJsonLd } from "@/lib/seo";
 import { ExternalLink } from "./ExternalLink";
 import { Footer } from "./Footer";
 import { Gallery } from "./Gallery";
+import { JsonLd } from "./JsonLd";
 import { Nav } from "./Nav";
 import { Picture } from "./Picture";
 
@@ -14,6 +16,7 @@ export function CasePage({ dict, project }: { dict: Dictionary; project: Project
 
   return (
     <>
+      <JsonLd data={projectJsonLd(dict, project)} />
       <Nav dict={{ locale, nav: dict.nav }} otherHref={workPath(locale === "en" ? "fr" : "en", project.slug)} />
       <main id="content" tabIndex={-1} className="case">
         <header className="case-head">

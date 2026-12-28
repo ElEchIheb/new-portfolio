@@ -1,5 +1,6 @@
 [build]
-  command = "npm run build"
+  # A failed check stops the deploy, so the live site stays as it was.
+  command = "npm run lint && npm run build && npm run check"
   publish = "out"
 
 [build.environment]
@@ -9,6 +10,22 @@
 [[redirects]]
   from = "/assets/cv/*"
   to = "/cv/:splat"
+  status = 301
+
+# Photos of the previous site that image search still shows.
+[[redirects]]
+  from = "/assets/images/iheb-el-ech-og.jpg"
+  to = "/og.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/assets/images/me6.png"
+  to = "/portrait/iheb-el-ech-1x1.jpg"
+  status = 301
+
+[[redirects]]
+  from = "/assets/certifs/14.jpg"
+  to = "/certificates/14-1100.webp"
   status = 301
 
 # No catch-all rewrite: unknown addresses must return 404.html, and a 404 on /ngsw.json
