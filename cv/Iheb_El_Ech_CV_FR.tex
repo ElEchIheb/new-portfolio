@@ -1,0 +1,260 @@
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[
+    ignoreheadfoot,
+    top=1.55 cm,
+    bottom=1.6 cm,
+    left=1.7 cm,
+    right=1.7 cm,
+    footskip=0.8 cm,
+]{geometry}
+\usepackage[explicit]{titlesec}
+\usepackage{etoolbox}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage[
+    pdftitle={CV de Iheb El Ech},
+    pdfauthor={Iheb El Ech},
+    pdfsubject={Ingénieur full-stack, IA et DevSecOps},
+    pdflang={fr},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage[default, type1]{sourcesanspro}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\raggedbottom
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{%
+    \color{gray}\textit{\small Iheb El Ech - Page \thepage{} sur \pageref*{LastPage}}%
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{
+    \needspace{4\baselineskip}
+    \Large\color{primaryColor}
+}{
+}{
+}{
+    \textbf{#1}\hspace{0.15cm}\titlerule[0.8pt]\hspace{-0.1cm}
+}[]
+\titlespacing{\section}{-1pt}{0.28 cm}{0.16 cm}
+
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.04 cm,
+        parsep=0.04 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.2 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2 cm + 0.00001 cm}{0.2 cm + 0.00001 cm}
+}{
+    \end{adjustwidth}
+}
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+% \entry{left}{right}: one heading line, details on the right.
+\newcommand{\entry}[2]{\needspace{3\baselineskip}\begin{twocolentry}{#2}#1\end{twocolentry}}
+\newcommand{\gap}{\vspace{0.14 cm}}
+
+\newcommand{\placelastupdatedtext}{%
+    \AddToShipoutPictureFG*{%
+        \put(\LenToUnit{\paperwidth-1.9 cm},\LenToUnit{\paperheight-0.95 cm}){%
+            \makebox[0pt][r]{\small\color{gray}\textit{Dernière mise à jour en décembre 2026}}%
+        }%
+    }%
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{#2 \raisebox{.15ex}{\footnotesize\faExternalLink*}}}
+\newcommand{\contact}[3]{\mbox{\hrefWithoutArrow{#1}{{\footnotesize#2}\hspace*{0.13cm}#3}}}
+\newcommand{\AND}{\hspace{0.42 cm}}
+
+\begin{document}
+    \placelastupdatedtext
+    \begin{center}
+        \color{primaryColor}
+        \fontsize{28 pt}{28 pt}\selectfont\textbf{Iheb El Ech}\par
+        \vspace{0.14 cm}
+        \large\textbf{Ingénieur full-stack, IA et DevSecOps}\par
+        \vspace{0.16 cm}
+        \normalsize\linespread{1.25}\selectfont
+        \mbox{{\footnotesize\faMapMarker*}\hspace*{0.13cm}Ben Arous, Morneg 2090, Tunisie}\AND
+        \contact{mailto:ihebelleuch6@gmail.com}{\faEnvelope[regular]}{ihebelleuch6@gmail.com}\AND
+        \contact{tel:+21695198885}{\faPhone*}{+216 95 198 885}\\
+        \contact{https://iheb.tunivance.com}{\faLink}{iheb.tunivance.com}\AND
+        \contact{https://tunivance.com/fr}{\faBuilding[regular]}{tunivance.com}\AND
+        \contact{https://www.linkedin.com/in/iheb-el-ech/}{\faLinkedinIn}{iheb-el-ech}\AND
+        \contact{https://github.com/ElEchIheb}{\faGithub}{ElEchIheb}\par
+    \end{center}
+    \vspace{-0.25 cm}
+
+    \section{Profil}
+    \begin{onecolentry}
+        Ingénieur tunisien, co-fondateur de Tunivance et développeur full-stack pour Smash \& Crunch à San Francisco. Je suis titulaire d'un mastère en applications web intelligentes, obtenu avec la mention Très Bien pour JobTest, une plateforme de recrutement IA. J'accompagne un produit de la première idée à la production : interface, API, modèles, pipelines et déploiement.
+    \end{onecolentry}
+
+    \section{Expérience}
+    \entry{\textbf{Tunivance}, Co-fondateur et co-gérant, ingénieur full-stack, IA et DevSecOps}{oct. 2026 - aujourd\textquotesingle hui}
+    \begin{onecolentry}\begin{highlights}
+        \item Co-fondation du studio avec Wajih Hassyaoui et Ahmed Bouhani : applications web et mobiles, logiciels desktop, solutions IA, DevOps et cloud, cybersécurité et identités visuelles.
+        \item Direction de l'ingénierie web, mobile et IA, et du DevSecOps : pipelines CI/CD sécurisés et infrastructure supervisée.
+        \item Travail direct avec les clients, de la première décision produit au lancement. \href{https://tunivance.com/fr/portfolio}{Portfolio de Tunivance}
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{Smash \& Crunch}, Développeur full-stack (San Francisco, à distance)}{nov. 2026 - aujourd\textquotesingle hui}
+    \begin{onecolentry}\begin{highlights}
+        \item Réalisation du site client du restaurant : un menu animé au style bande dessinée, avec panier et paiement (Next.js, React, TypeScript, GSAP). \href{https://smashndcrunch.com}{smashndcrunch.com}
+        \item Développement de la plateforme de commande et de gestion : une API NestJS avec PostgreSQL, Prisma, Redis, Stripe Checkout et Socket.IO, et un tableau de bord pour les commandes, l'écran cuisine, le menu et les statistiques.
+        \item Production des menus TV, du menu mural imprimé et de l'identité visuelle DoorDash.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{CyberCloud Solutions}, Développeur web IA, stage de mastère (surtout à distance)}{mars 2026 - août 2026}
+    \begin{onecolentry}\begin{highlights}
+        \item Développement de JobTest, une plateforme IA qui compare les CV aux offres en combinant TF-IDF, embeddings sémantiques et matching de compétences, puis classe les candidats et explique chaque score.
+        \item Travail sur le backend FastAPI, l'interface Streamlit, la base de données, l'explicabilité, l'évaluation et les rapports PDF automatisés.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{DXC Technology Tunisie}, Développeur full-stack, stage de fin d'études (El Ghazala)}{fév. 2024 - avr. 2024}
+    \begin{onecolentry}\begin{highlights}
+        \item Conception et développement d'une plateforme web et mobile pour gérer les utilisateurs DXC selon leur rôle et leur département (Angular, Ionic, Express.js, Docker).
+        \item Ajout d'un chatbot d'assistance, de flux de bulletins de soins et de notifications e-mail via Gmail SMTP.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{Smart Technology}, Développeur web full-stack, stage d'été (El Manar)}{août 2023}
+    \begin{onecolentry}\begin{highlights}
+        \item Réalisation d'une application de recrutement avec Symfony, front-end et back-end, de la conception à la production.
+    \end{highlights}\end{onecolentry}
+    \gap
+
+    \section{Formation}
+    \entry{\textbf{Mastère professionnel en applications web intelligentes}, Institut supérieur d'informatique du Kef}{sept. 2024 - oct. 2026}
+    \begin{onecolentry}\begin{highlights}
+        \item Mention Très Bien pour JobTest, déployé sur Azure pour la soutenance.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{Licence en génie logiciel et systèmes d'information}, ISI Kef}{sept. 2021 - juin 2024}
+    \gap
+    \entry{\textbf{Baccalauréat en sciences de l'informatique}, Lycée Aboulkacem Chebbi, Morneg}{sept. 2020 - juin 2021}
+    \gap
+
+    \section{Compétences}
+    \begin{onecolentry}\begin{highlights}
+        \item \textbf{Frontend :} React, Next.js, Angular, Vue, TypeScript, JavaScript, HTML, CSS, Tailwind, Sass, Bootstrap, Vite, GSAP, Ionic, Twig
+        \item \textbf{Backend :} Node.js, NestJS, Express, FastAPI, Django, Symfony, Laravel, Spring Boot, .NET, PHP, Java, GraphQL, API REST, SQLAlchemy, Nginx
+        \item \textbf{IA :} Python, R, NLP, TensorFlow, PyTorch, Keras, scikit-learn, OpenCV, CNN, RNN, LSTM, TF-IDF, similarité sémantique, évaluation de modèles, Streamlit, n8n, systèmes multi-agents
+        \item \textbf{Bases de données :} PostgreSQL, MySQL, MongoDB, Redis, SQLite, Firebase, Prisma, SQL, PL/SQL
+        \item \textbf{DevOps, cloud et sécurité :} Docker, Kubernetes, Jenkins, GitHub Actions, Terraform, Ansible, SonarQube, Nexus, Prometheus, Grafana, Azure, AWS, Google Cloud, Linux, Bash, PowerShell, cybersécurité
+        \item \textbf{Mobile, jeux et langages :} Flutter, Dart, Android Studio, Godot, Unity, Unreal Engine, Blender, C, C++, Lua
+        \item \textbf{Outils :} Git, GitHub, GitLab, VS Code, IntelliJ, Eclipse, Postman, Figma, Notion, Photoshop, Canva
+    \end{highlights}\end{onecolentry}
+
+    \section{Projets}
+    \entry{\textbf{JobTest}, plateforme de recrutement IA}{\href{https://github.com/ElEchIheb/JobTest}{GitHub}}
+    \begin{onecolentry}\begin{highlights}
+        \item Lit les CV et les offres en PDF, DOCX ou texte, évalue chaque correspondance avec des embeddings de phrases (MiniLM) et des modèles de régression logistique, Random Forest et MLP, et propose des améliorations du CV.
+        \item Python, FastAPI, scikit-learn, Angular, Express avec JWT, PostgreSQL, Docker, Azure.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{AI Dev Factory}, ingénierie logicielle multi-agents}{2026}
+    \begin{onecolentry}\begin{highlights}
+        \item Coordonne Claude Code, Codex, Antigravity et OpenCode comme une seule équipe : un agent planifie, d'autres développent en parallèle dans des worktrees Git, un autre relit. L'outil lit le vrai diff, cherche les secrets et lance les tests avant d'accepter le travail.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{Chess.tn}, jeu d'échecs mobile tunisien}{\href{https://github.com/ElEchIheb/Chess.tn}{GitHub}}
+    \begin{onecolentry}\begin{highlights}
+        \item Échecs hors ligne en darija avec un mode armée secrète, parties en Wi-Fi local protégées par des empreintes SHA-256 et cinq niveaux avec Stockfish et un moteur Dart. Flutter, Dart.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{HOUma 7}, jeu d'aventure sociale en 3D}{\href{https://github.com/ElEchIheb/houma-7}{GitHub}}
+    \begin{onecolentry}\begin{highlights}
+        \item Un quartier tunisien vivant avec dix missions, 19 personnages, football de rue et véhicules, généré entièrement par le code et couvert par trois suites de tests automatisés. Godot 4, GDScript, Android.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{Jebel Ressas}, site d'écotourisme}{\href{https://github.com/ElEchIheb/Jebal-Ressas}{GitHub}}
+    \begin{onecolentry}\begin{highlights}
+        \item Un récit au fil du défilement en français et en arabe, dont toute la mise en page s'inverse pour la lecture de droite à gauche. React, Vite, GSAP, Three.js.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \entry{\textbf{Portfolio personnel}, ce CV en version interactive}{\href{https://iheb.tunivance.com}{iheb.tunivance.com}}
+    \begin{onecolentry}\begin{highlights}
+        \item Site bilingue avec une section compétences animée par un moteur physique et des mouvements liés au défilement, après des versions en Laravel et Angular. Next.js, React, TypeScript, Matter.js.
+    \end{highlights}\end{onecolentry}
+    \gap
+    \begin{onecolentry}
+        \textbf{Autres projets}
+    \end{onecolentry}
+    \begin{onecolentry}\begin{highlights}
+        \item \href{https://github.com/ElEchIheb/Cv_Job_Similarity_ML}{\textbf{NeuralHire}} : matching CV et offres avec des scores expliqués. FastAPI, Next.js, NLP.
+        \item \href{https://github.com/ElEchIheb/ReqSmith}{\textbf{ReqSmith}} : client d'API qui fonctionne dans le navigateur. React, Vite, Zustand, CodeMirror.
+        \item \href{https://github.com/ElEchIheb/Job_Simulation}{\textbf{AI Interview Simulator}} : entraînement aux entretiens avec retours. FastAPI, React, PostgreSQL.
+        \item \href{https://github.com/ElEchIheb/Personality-AI}{\textbf{Personality AI}} : prédiction du Big Five à partir de texte. Python, FastAPI, NLP.
+        \item \href{https://github.com/ElEchIheb/ONE-LIFE-60-SECONDS}{\textbf{ONE LIFE: 60 SECONDS}} : jeu d'enquête en boucle temporelle. Flutter, Flame.
+        \item \textbf{Gestion des utilisateurs DXC} : \href{https://github.com/ElEchIheb/pfe_dxc_web}{web}, \href{https://github.com/ElEchIheb/pfe__mobile}{mobile} et \href{https://github.com/ElEchIheb/Dxc_backend}{backend}. Angular, Ionic, Express.js.
+        \item \href{https://github.com/ElEchIheb/pfa}{\textbf{Gestion du recrutement}} : candidatures, tri et suivi. Symfony, Doctrine, Twig.
+        \item \href{https://github.com/ElEchIheb/Fans_Megastore}{\textbf{Fans Megastore}} : boutique sportive avec prédiction des ventes et points de fidélité. Laravel.
+        \item \textbf{Chatbot PDF} : répond aux questions sur des PDF scannés. Python, NLP.
+        \item \textbf{Plateforme pour enfants autistes} : activités éducatives et ludiques. HTML, CSS, JavaScript, PHP.
+        \item \textbf{ZYNTRA} (jeu battle royale) et \textbf{site ISI Kef} (simulation du site de l'institut).
+    \end{highlights}\end{onecolentry}
+
+    \section{Certifications}
+    \begin{onecolentry}\begin{highlights}
+        \item \textbf{CDOSS Deep Learning}, certificat officiel de réussite (2025).
+        \item \textbf{Azure AI : intelligence artificielle et machine learning} ; \textbf{Déployer une stratégie IA et données pour la transformation numérique des industries} (LinkedIn Learning, 2025).
+        \item \textbf{Red Hat Certified Engineer (EX294), préparation : les bases d'Ansible} (LinkedIn Learning, 2025).
+        \item \textbf{Angular, React.js, Vue.js, API Node.js et Express, Symfony 7, ASP.NET niveau avancé} (LinkedIn Learning, 2025).
+        \item \textbf{Préparer la certification Certified ScrumMaster, Scrum niveau avancé, gestion du temps} (LinkedIn Learning, 2025).
+        \item \textbf{Parcours Application Web} (GDDC MENA, programme de 30 jours, 2021), \textbf{Flutter} (GDG Bizerte et 9antra.tn), \textbf{HTML et CSS} (Unithink ISI Kef), \textbf{Certificat de reconnaissance} (Université de Jendouba).
+    \end{highlights}\end{onecolentry}
+
+    \section{Distinction, langues et centres d'intérêt}
+    \begin{onecolentry}\begin{highlights}
+        \item \textbf{2\textsuperscript{e} place} au Hackathon ElHack.tn.
+        \item \textbf{Langues :} arabe, français, anglais.
+        \item \textbf{Centres d'intérêt :} résolution de problèmes, création et modding de jeux, hackathons et événements tech.
+    \end{highlights}\end{onecolentry}
+\end{document}

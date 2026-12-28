@@ -1,0 +1,28 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# CV links shared from the previous site.
+[[redirects]]
+  from = "/assets/cv/*"
+  to = "/cv/:splat"
+  status = 301
+
+# No catch-all rewrite: unknown addresses must return 404.html, and a 404 on /ngsw.json
+# is what makes the previous Angular service worker remove itself for returning visitors.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
